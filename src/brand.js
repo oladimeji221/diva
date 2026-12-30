@@ -1,5 +1,8 @@
 // Everything Diva will want to change lives in this file.
 
+// The live address, e.g. 'https://divaslux.com'. Netlify and Vercel fill this in by themselves when it's empty.
+export const siteUrl = ''
+
 export const contact = {
   whatsapp: '2349061703431', // international format, digits only
   phone: '+2349061703431',

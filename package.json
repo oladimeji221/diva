@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.js --outDir node_modules/.ssr --logLevel warn && node tools/prerender.mjs",
     "preview": "vite preview",
-    "frames": "node tools/capture.mjs"
+    "frames": "node tools/capture.mjs",
+    "icons": "node tools/brand-images.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bodoni-moda": "^6.0.0",

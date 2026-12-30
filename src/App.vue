@@ -10,7 +10,7 @@ const media = f => `./media/${f}`
 const canvas = ref(), openEl = ref(), shadesEl = ref(), scrubEl = ref(), pour = ref(), madeEl = ref()
 const ready = ref(false), noGl = ref(false), mode = ref('live'), shade = ref(0), playing = ref(false), solid = ref(false)
 let stage, io, gone = false
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const still = !import.meta.env.SSR && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Solid header once the 3D stage ends; captions fade out as they scroll away
 function onScroll() {

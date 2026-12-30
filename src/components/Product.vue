@@ -2,7 +2,7 @@
 import { whatsapp } from '../brand.js'
 const props = defineProps({ p: Object })
 const link = whatsapp(`Hi Diva's Lux! I'd like to order the ${props.p.name}${props.p.price ? ` (${props.p.price})` : ''}. Is it available?`)
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const still = !import.meta.env.SSR && matchMedia('(prefers-reduced-motion: reduce)').matches
 // Tilt the photo toward the pointer
 function tilt(e) {
   if (still || e.pointerType !== 'mouse') return
