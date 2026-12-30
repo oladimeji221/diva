@@ -1,0 +1,23 @@
+{
+  "name": "divas-lux",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "frames": "node tools/capture.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^6.0.0",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "three": "^0.188.0",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "puppeteer-core": "^26.3.0",
+    "vite": "^8.4.6"
+  }
+}

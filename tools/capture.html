@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0}canvas{display:block;width:100vw;height:100vh}</style><canvas></canvas>
+<script type="module">
+import '@fontsource-variable/bodoni-moda'
+import '@fontsource-variable/bodoni-moda/wght-italic.css'
+import { createStage } from '/src/three/stage.js'
+import { anchors, SEGMENTS, SWAY } from '/src/three/timeline.js'
+import { shades } from '/src/brand.js'
+await Promise.all(['500', 'italic 700'].map(f => document.fonts.load(f + ' 40px "Bodoni Moda Variable"')))
+const H = innerHeight, sec = (top, h) => ({ getBoundingClientRect: () => ({ top: top * H, height: h * H }) })
+const S = { open: sec(1, 3.2), shades: sec(4.2, 1.9), scrub: sec(6.1, 3.2) }
+const stage = createStage(document.querySelector('canvas'), S, { still: true, capture: true })
+const A = anchors(S, H), jobs = []
+SEGMENTS.forEach((n, s) => { for (let i = 0; i < n; i++) jobs.push([`f${jobs.length}`, 0, A[s] + (A[s + 1] - A[s]) * i / n, 0]) })
+jobs.push([`f${jobs.length}`, 0, A.at(-1), 0])
+for (let i = 1; i <= SWAY; i++) jobs.push([`h${i}`, 0, 0, i / SWAY * 1.3])
+shades.forEach((_, i) => i && jobs.push([`s${i}`, i, (A[4] + A[5]) / 2, 0]))
+let shade = 0
+window.names = jobs.map(j => j[0])
+window.shoot = i => { const [, s, y, t] = jobs[i]; if (s !== shade) { shade = s; stage.setShade(s) } return stage.shoot(y, t) }
+window.ready = true
+</script>

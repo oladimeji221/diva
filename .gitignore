@@ -1,0 +1,5 @@
+node_modules
+dist
+.DS_Store
+# Original phone photos and videos stay on this computer; the site uses public/media
+images
